@@ -76,6 +76,19 @@ def test_siouxsie_missing_article_maps_to_complete_title():
     assert mapped[5] == "adb76536-9498-45dd-8007-6f96d29512cd"
 
 
+def test_def_leppard_mistag_maps_to_hysteria_track():
+    mapped = apply_scrobble_metadata_mapping(
+        "Def Leppard",
+        "Retro Active",
+        "Miss You In A Heartbeat",
+        album_mbid="051827b4-71d1-3645-a898-d4f1e57d25dd",
+    )
+
+    assert mapped[1] == "Hysteria"
+    assert mapped[2] == "Pour Some Sugar on Me"
+    assert mapped[4] == "04be9a53-6265-4127-bb4b-4e2c4db71e3d"
+
+
 def test_migration_keeps_later_corrected_album():
     conn = _connection()
     conn.execute(
@@ -192,6 +205,37 @@ def test_ingest_preserves_existing_two_artist_compilation_owner():
     conn.close()
 
 
+def test_ingest_restores_polish_diacritics_from_canonical_track():
+    conn = _connection()
+    ensure_scrobble_identity_index(conn)
+    resolver = Resolver(conn)
+    artist_id = resolver.resolve_artist_id("Armia")
+    canonical_track_id = resolver.resolve_track_id(
+        artist_id, "Bóg jest miłością"
+    )
+
+    result = ingest_scrobble(
+        conn,
+        resolver,
+        RawScrobble(
+            artist_name="Armia",
+            album_name="Duch",
+            track_name="Bog Jest Miloscia",
+            uts=123,
+        ),
+        run_album_autocorrect=False,
+        run_track_validation=False,
+    )
+
+    row = conn.execute(
+        "SELECT track,track_id FROM scrobble WHERE uts=123"
+    ).fetchone()
+    assert result.track_name == "Bóg jest miłością"
+    assert tuple(row) == ("Bóg jest miłością", canonical_track_id)
+    assert conn.execute("SELECT COUNT(*) FROM track").fetchone()[0] == 1
+    conn.close()
+
+
 def test_named_greatest_hits_stay_single_artist_after_bulk_detection():
     conn = _connection()
     rows = [
@@ -223,6 +267,12 @@ def test_named_greatest_hits_stay_single_artist_after_bulk_detection():
 
 def test_andy_gibb_greatest_hits_maps_to_self_titled_album():
     assert clean_album_name("Andy Gibb", "Greatest Hits") == "Andy Gibb"
+
+
+def test_maximo_park_anniversary_deluxe_maps_to_canonical_album():
+    assert clean_album_name(
+        "Maximo Park", "A Certain Trigger (20th Anniversary Deluxe Version)"
+    ) == "A Certain Trigger"
 
 
 def test_tlove_pocisk_milosci_restores_polish_album_title():

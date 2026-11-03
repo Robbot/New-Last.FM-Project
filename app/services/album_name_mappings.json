@@ -1,6 +1,36 @@
 {
     "mappings": [
         {
+            "artist": "A Perfect Circle",
+            "from": "Emotive",
+            "to": "eMOTIVe",
+            "reason": "Normalize capitalization to the official MusicBrainz release title"
+        },
+        {
+            "artist": "2TM2,3",
+            "from": "Przyjdz",
+            "to": "Przyjdź",
+            "reason": "Restore the Polish diacritic in the official album title"
+        },
+        {
+            "artist": "2TM2,3",
+            "from": "2tm2,3",
+            "to": "2Tm2,3",
+            "reason": "Normalize capitalization to the official MusicBrainz release title"
+        },
+        {
+            "artist": "2TM2,3",
+            "from": "Pascha",
+            "to": "Pascha 2000",
+            "reason": "Normalize the shortened title to the official MusicBrainz release title"
+        },
+        {
+            "artist": "Püdelsi",
+            "from": "Jasna Strona - Legendarni Püdelsi 1986-2004",
+            "to": "Jasna Strona: Legendarni Püdelsi 1986-2004",
+            "reason": "Restore the official colon after separator normalization"
+        },
+        {
             "artist": "The Police",
             "from": "Outlandos D'Amour",
             "to": "Outlandos d'Amour",
@@ -575,9 +605,27 @@
             "from": "Apple Venus, Vol. 1",
             "to": "Apple Venus, Volume 1",
             "reason": "Normalize the abbreviated Spotify title to the established canonical album"
+        },
+        {
+            "artist": "The Bill",
+            "from": "Poczatek Konca",
+            "to": "Początek końca",
+            "reason": "Restore Polish diacritics and sentence capitalization in the canonical album title"
+        },
+        {
+            "artist": "Moloko",
+            "from": "I'm Not a Doctor",
+            "to": "I Am Not a Doctor",
+            "reason": "Merge the contraction variant into the canonical album title"
+        },
+        {
+            "artist": "Maximo Park",
+            "from": "A Certain Trigger (20th Anniversary Deluxe Version)",
+            "to": "A Certain Trigger",
+            "reason": "Strip the anniversary deluxe postfix and reuse the established canonical album"
         }
     ],
-    "last_updated": "2026-09-27",
+    "last_updated": "2026-11-03",
     "notes": "Album name corrections to apply during sync. These handle cases where Last.fm/Spotify uses incorrect album names that won't be caught by the automatic cleaning patterns.",
     "track_mappings": [
         {

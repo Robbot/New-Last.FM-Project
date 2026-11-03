@@ -15,7 +15,7 @@ from app.db.connections import _normalize_track_name_for_matching
 from app.services.fix_track_entity_variant_dups import _run as fold_variant_duplicates
 
 
-NORMALIZER_VERSION = 2
+NORMALIZER_VERSION = 3
 
 
 def reindex_track_aliases(conn: sqlite3.Connection, *, dry_run: bool = False) -> dict[str, int]:

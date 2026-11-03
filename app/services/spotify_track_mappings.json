@@ -17,21 +17,24 @@
       "album": "1981-85 Best Of",
       "from": "Mala Lady Pank",
       "to": "Mała Lady Punk",
-      "to_album": "Minus 10 w Rio"
+      "to_album": "The Best Of",
+      "to_album_mbid": "b32eab66-befc-4eda-9e2e-e730167553f0"
     },
     {
       "artist": "Lady Pank",
       "album": "1981-85 Best Of",
       "from": "Raport Z N",
       "to": "Raport z N.",
-      "to_album": "Raport z N."
+      "to_album": "Polskie Single '85",
+      "to_album_mbid": ""
     },
     {
       "artist": "Lady Pank",
       "album": "1981-85 Best Of",
       "from": "Rysunkowa postać",
       "to": "Rysunkowa postać",
-      "to_album": "Raport z N."
+      "to_album": "O dwóch takich, co ukradli księżyc",
+      "to_album_mbid": "e6467396-148b-4c55-9199-d83a8899c08c"
     },
     {
       "artist": "Lady Pank",
@@ -448,6 +451,24 @@
       "album": "World Record",
       "from": "Meurglys III",
       "to": "Meurglys III (The Songwriters Guild)"
+    },
+    {
+      "artist": "Van der Graaf Generator",
+      "album": "Godbluff",
+      "from": "The Undercover Man - 2005 Digital Remaster",
+      "to": "The Undercover Man"
+    },
+    {
+      "artist": "Van der Graaf Generator",
+      "album": "Godbluff",
+      "from": "Scorched Earth - 2005 Digital Remaster",
+      "to": "Scorched Earth"
+    },
+    {
+      "artist": "Van der Graaf Generator",
+      "album": "Godbluff",
+      "from": "Arrow - 2005 Digital Remaster",
+      "to": "Arrow"
     },
     {
       "artist": "Van Der Graaf Generator",
@@ -1965,7 +1986,91 @@
       "from": "This Town Ain't Big Enough for Both of Us",
       "to": "This Town Ain't Big Enough for the Both of Us",
       "to_track_mbid": "adb76536-9498-45dd-8007-6f96d29512cd"
+    },
+    {
+      "artist": "Def Leppard",
+      "album": "Retro Active",
+      "from": "Miss You In A Heartbeat",
+      "to": "Pour Some Sugar on Me",
+      "to_album": "Hysteria",
+      "to_album_mbid": "04be9a53-6265-4127-bb4b-4e2c4db71e3d"
+    },
+    {
+      "artist": "Classix Nouveaux",
+      "album": "The Very Best of Classix Nouveaux",
+      "from": "Old World for Sale",
+      "to": "Never Never Comes",
+      "to_track_mbid": "0292042d-bb66-4082-bde3-0dc6b4426311"
+    },
+    {
+      "artist": "Pixies",
+      "album": "Complete B Sides",
+      "from": "Velvety - instrumental version",
+      "to": "Velvety Instrumental Version"
+    },
+    {
+      "artist": "Pixies",
+      "album": "Complete B Sides",
+      "from": "Letter to Memphis - instrumental",
+      "to": "Letter to Memphis (instrumental)"
+    },
+    {
+      "artist": "Pixies",
+      "album": "Complete B Sides",
+      "from": "Wild Honey Pie",
+      "to": "River Euphrates"
+    },
+    {
+      "artist": "Pixies",
+      "album": "Complete B Sides",
+      "from": "Is She Weird",
+      "to": "Is She Weird",
+      "to_album": "Bossanova",
+      "to_album_mbid": "289d0e6f-d750-3d38-bc85-9785dba987b3"
+    },
+    {
+      "artist": "Pixies",
+      "album": "Complete B Sides",
+      "from": "Ana",
+      "to": "Ana",
+      "to_album": "Bossanova",
+      "to_album_mbid": "289d0e6f-d750-3d38-bc85-9785dba987b3"
+    },
+    {
+      "artist": "Pixies",
+      "album": "Doolittle",
+      "from": "Down to the Well",
+      "to": "Down to the Well",
+      "to_album": "Bossanova",
+      "to_album_mbid": "289d0e6f-d750-3d38-bc85-9785dba987b3"
+    },
+    {
+      "artist": "Piersi",
+      "album": "Piesni Ojczyzniane",
+      "from": "Ty dałaś mi wyrok",
+      "to": "Ty mi dałaś wyrok",
+      "to_track_mbid": "a4a28ff7-2645-4c02-8d64-e924240478c3"
+    },
+    {
+      "artist": "Yes",
+      "album": "90125",
+      "from": "In Can Happen",
+      "to": "It Can Happen"
+    },
+    {
+      "artist": "T.Love",
+      "album": "Pocisk Miłości",
+      "from": "Make Love Not War (In the 90')",
+      "to": "Make Love Not War (In the 90's)"
+    },
+    {
+      "artist": "Michael Jackson",
+      "album": "Best",
+      "from": "I Just Can't Stop Lovin You",
+      "to": "I Just Can't Stop Loving You",
+      "to_album": "Bad",
+      "to_album_mbid": "04986a09-7545-3d5b-928d-8a3cc6330113"
     }
   ],
-  "last_updated": "2026-09-11"
+  "last_updated": "2026-10-04"
 }

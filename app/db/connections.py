@@ -16,6 +16,18 @@ DB_PATH = BASE_DIR / "files" / "lastfmstats.sqlite"
 logger = logging.getLogger(__name__)
 
 
+POLISH_DIACRITICS = frozenset("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ")
+_POLISH_ASCII_TRANSLATION = str.maketrans(
+    "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ",
+    "acelnoszzACELNOSZZ",
+)
+
+
+def _fold_polish_diacritics(text: str) -> str:
+    """Return *text* with Polish letters transliterated to ASCII."""
+    return (text or "").translate(_POLISH_ASCII_TRANSLATION)
+
+
 def get_db_connection() -> sqlite3.Connection:
     """Get a database connection with row factory enabled."""
     try:
@@ -106,6 +118,8 @@ def _normalize_for_matching(text: str) -> str:
 
     # Remove accents by converting to ASCII
     # e.g., "Café" → "Cafe", "ö" → "o"
+    # NFKD does not decompose ł/Ł, so transliterate Polish letters first.
+    text = _fold_polish_diacritics(text)
     text = unicodedata.normalize('NFKD', text)
     text = ''.join([c for c in text if not unicodedata.combining(c)])
 
@@ -165,6 +179,8 @@ def _normalize_track_name_for_matching(text: str) -> str:
     # Remove accents (é → e, ó → o, ę → e, etc.) so an accented scrobble matches
     # an unaccented album_track and vice versa. Same NFKD approach as
     # _normalize_for_matching(); done before lowercase + suffix matching.
+    # NFKD does not decompose ł/Ł, so transliterate Polish letters first.
+    text = _fold_polish_diacritics(text)
     text = unicodedata.normalize('NFKD', text)
     text = ''.join([c for c in text if not unicodedata.combining(c)])
 

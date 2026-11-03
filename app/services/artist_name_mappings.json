@@ -1,6 +1,16 @@
 {
   "mappings": [
     {
+      "from": "30 Seconds to Mars",
+      "to": "Thirty Seconds to Mars",
+      "reason": "Normalize the abbreviated artist name to the canonical MusicBrainz name"
+    },
+    {
+      "from": "2tm2,3",
+      "to": "2TM2,3",
+      "reason": "Normalize capitalization to the canonical artist name"
+    },
+    {
       "from": "Angine de poitrine",
       "to": "Angine de Poitrine",
       "reason": "Correct capitalization of 'Poitrine'"
@@ -19,8 +29,13 @@
       "from": "The Car Is On Fire",
       "to": "The Car Is on Fire",
       "reason": "Normalize capitalization to the band's canonical name"
+    },
+    {
+      "from": "Pudelsi",
+      "to": "Püdelsi",
+      "reason": "Restore the Polish diacritic in the canonical artist name"
     }
   ],
-  "last_updated": "2026-08-23",
+  "last_updated": "2026-10-02",
   "notes": "Artist name corrections to apply during sync. These handle cases where Last.fm/Spotify uses incorrect artist names that won't be caught by the automatic cleaning patterns."
 }

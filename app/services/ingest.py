@@ -30,6 +30,7 @@ import sqlite3
 from dataclasses import dataclass
 
 from app.db.entities import Resolver, lookup_album_id
+from app.db.connections import POLISH_DIACRITICS, _fold_polish_diacritics
 from app.db.notifications import create_notification
 from app.services.track_mismatch_resolutions import (
     apply_track_mismatch_decision,
@@ -285,6 +286,22 @@ def ingest_scrobble(
 
     album_id = resolver.resolve_album_id(artist_id, album_name, album_mbid, album_artist)
     track_id = resolver.resolve_track_id(artist_id, track_name, track_mbid)
+
+    # When the only source variation is missing Polish letters (plus case),
+    # store the canonical diacritic title as well as its canonical track_id.
+    canonical_track = conn.execute(
+        "SELECT title FROM track WHERE track_id=?", (track_id,)
+    ).fetchone()
+    if canonical_track:
+        canonical_title = canonical_track[0]
+        source_folded = _fold_polish_diacritics(track_name).casefold()
+        canonical_folded = _fold_polish_diacritics(canonical_title).casefold()
+        if (
+            not any(ch in POLISH_DIACRITICS for ch in track_name)
+            and any(ch in POLISH_DIACRITICS for ch in canonical_title)
+            and source_folded == canonical_folded
+        ):
+            track_name = canonical_title
 
     # --- UPSERT: album is correctable metadata, not listen identity ----------
     existing = conn.execute(

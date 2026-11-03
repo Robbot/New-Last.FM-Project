@@ -2,6 +2,87 @@ Album Track Mismatch Report — 20260524
 Total mismatches: 2901 across 1109 albums
 ======================================================================
 
+RESOLUTION CHECKPOINT — 2026-10-02
+======================================================================
+
+This is a historical report. The totals above describe the database when the
+report was generated and must not be treated as the current unresolved totals.
+Resume the manual, confirmation-based review from the NEXT ENTRY below.
+
+COMPLETED IN THE 2026-10-01 / 2026-10-02 REVIEW
+------------------------------------------------------------
+
+  ✓ Batch pass: 144 album-scoped mappings fixed 334 scrobbles.
+    Lower-confidence and ambiguous matches were deliberately left unresolved.
+
+  ✓ 2Pac — All Eyez on Me
+    "California Love" → "California Love (rmx)" (3 plays)
+    Added the canonical tracklist row, recording MBID, alias, and import rule.
+
+  ✓ 2TM2,3 — Pascha 2000
+    "Nie lękajcie się" → "Nie lękaj się" (2 plays)
+    Merged duplicate track 20280 into canonical track 34944.
+
+  ✓ 2TM2,3 — Pascha / Pascha 2000
+    Merged duplicate album 3683 into canonical album 551.
+    Moved 6 plays; canonical album now has 32 plays and 11 recording MBIDs.
+    Added artist/album casing rules and retained "Pascha" as an album alias.
+
+  ✓ 2TM2,3 — 2Tm2,3
+    Replaced 30 overlapping tracklist rows with the official 15-track list.
+    Normalized all 58 plays, merged four duplicate track entities, populated
+    release/recording MBIDs, and preserved the former titles as aliases.
+
+  ✓ 2TM2,3 — Przyjdź
+    Replaced 24 overlapping rows with the official 12-track list.
+    Normalized all 41 plays, including "Jezus Panem Jest" and the truncated
+    "Kantyk trzech młodzieńców", and removed two duplicate track entities.
+
+  ✓ 30 Seconds to Mars / Thirty Seconds to Mars
+    Merged the duplicate artist into canonical "Thirty Seconds to Mars".
+    Moved 419 plays, merged four duplicate album pairs, and removed 50
+    duplicate track entities. The canonical artist now has 1,683 plays.
+    For This Is War: "A Call to Arms" → "Vox Populi", "Equinox" → "L490",
+    and "Search & Destroy" → "Search and Destroy". Rebuilt the tracklist,
+    retained the two played bonus tracks, and confirmed zero mismatches.
+
+  ✓ A Perfect Circle — eMOTIVe
+    "Counting Bodies Like Sheep To" →
+    "Counting Bodies Like Sheep to the Rhythm of the War Drums" (3 plays).
+    Normalized all 160 album plays from Emotive/eMOTIVe to eMOTIVe.
+
+  ✓ A Storm of Light — And We Wept the Black Ocean Within
+    "Vast & Endless" had already been resolved by the earlier batch pass.
+
+  ✓ ABC — The Lexicon of Love
+    "The Look of Love, Pt.1" → "The Look of Love, Part One" (12 plays).
+    Merged duplicate track 13012 into canonical track 40391.
+
+All completed operations passed SQLite quick_check and foreign-key checks.
+Persistent artist/album rules are stored in artist_name_mappings.json and
+album_name_mappings.json; album-scoped track rules are stored in the
+track_mismatch_resolution table.
+
+NEXT ENTRY — DEFERRED BY USER ON 2026-10-02
+------------------------------------------------------------
+
+  → AC/DC — AC/DC Live
+    Reported mismatch: "Thunderstruck" (2 plays).
+    Investigation found the scrobble is valid; the stored 11-row tracklist is
+    unrelated/incomplete. The attached MusicBrainz release
+    45ceb509-56e7-444b-b3e9-49689e38ed57 is the 23-track, two-disc
+    "Live (collector's edition)" and lists Thunderstruck as track 1.
+
+    Proposed action (NOT APPLIED): replace the incorrect 11-row listing with
+    the 23 official tracks, retain the library title "AC/DC Live", attach all
+    recording MBIDs, and associate the 2 plays with the live recording.
+
+    The user explicitly chose to stop before this change. Confirm again before
+    applying it, then continue through the report in order.
+
+ORIGINAL REPORT FOLLOWS
+======================================================================
+
 2Pac — All Eyez on Me
 ------------------------------------------------------------
   Album tracklisting:

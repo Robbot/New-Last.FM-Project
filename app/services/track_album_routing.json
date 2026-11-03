@@ -416,6 +416,24 @@
       "reason": "Route only the misidentified recent compilation scrobbles to the original album"
     },
     {
+      "artist": "Enya",
+      "conflict_albums": ["Paint the Sky with Stars: the Best of Enya"],
+      "routes": [{
+        "album": "Watermark",
+        "album_mbid": "00802578-3919-4410-bbee-28e300a0ad3a",
+        "tracks": ["Orinoco Flow", "Watermark"]
+      }, {
+        "album": "Shepherd Moons",
+        "album_mbid": "07fa6b49-f804-48d6-9c31-83e7fa4d9a7c",
+        "tracks": ["Caribbean Blue"]
+      }, {
+        "album": "Oceans",
+        "album_mbid": "9078264a-a8fc-402e-95ab-cf0b77e3ac8b",
+        "tracks": ["Only If..."]
+      }],
+      "reason": "Distribute the Enya greatest-hits compilation to the canonical releases already stored in the library"
+    },
+    {
       "artist": "Róże Europy",
       "conflict_albums": ["Marihuana"],
       "routes": [{
@@ -440,6 +458,55 @@
         "tracks": ["Jedwab", "Kontestatorzy", "Marihuana", "Wesołych Świąt"]
       }],
       "reason": "Route songs from the 1993 live album to their original studio albums; retain live-exclusive tracks"
+    },
+    {
+      "artist": "Michael Jackson",
+      "conflict_albums": ["Best"],
+      "routes": [
+        {
+          "album": "Bad",
+          "album_mbid": "04986a09-7545-3d5b-928d-8a3cc6330113",
+          "tracks": [
+            "Bad",
+            "I Just Can't Stop Lovin You",
+            "I Just Can't Stop Loving You",
+            "Man in the Mirror"
+          ]
+        },
+        {
+          "album": "Thriller",
+          "album_mbid": "009a9e97-0097-3fa8-ac85-3d67d6d5e06e",
+          "tracks": ["Beat It", "Billie Jean"]
+        },
+        {
+          "album": "Dangerous",
+          "album_mbid": "6763858b-62d5-4aab-b3f2-98f8baef9766",
+          "tracks": ["Black or White", "Heal the World", "Remember the Time"]
+        },
+        {
+          "album": "Off the Wall",
+          "album_mbid": "6258e39d-bef4-4d5a-a654-440cf4c4c29a",
+          "tracks": ["Rock with You", "Rock With You"]
+        }
+      ],
+      "reason": "Distribute the Best compilation scrobbles to Michael Jackson's original studio albums"
+    },
+    {
+      "artist": "Armia",
+      "conflict_albums": ["Exodus"],
+      "routes": [
+        {
+          "album": "Antiarmia",
+          "album_mbid": "428c180c-b5f9-4550-bff6-06c017aa77f0",
+          "tracks": ["Niewidzialna armia II"]
+        },
+        {
+          "album": "Legenda",
+          "album_mbid": "60c29b2a-10a3-491b-95a8-9e2ce75c1d78",
+          "tracks": ["To moja zemsta"]
+        }
+      ],
+      "reason": "Distribute Exodus compilation scrobbles to the original Armia releases"
     }
   ]
 }

@@ -2,6 +2,10 @@ import sqlite3
 
 import pytest
 
+from app.db.connections import (
+    _normalize_for_matching,
+    _normalize_track_name_for_matching,
+)
 from app.db.entities import Resolver, lookup_track_id
 from app.services.migrations.reindex_track_aliases import reindex_track_aliases
 
@@ -107,4 +111,12 @@ def test_reindex_seeds_current_key_and_records_version(app):
         ).fetchone()[0] == track_id
         assert conn.execute(
             "SELECT value FROM schema_metadata WHERE key='track_alias_normalizer_version'"
-        ).fetchone()[0] == "2"
+        ).fetchone()[0] == "3"
+
+
+@pytest.mark.unit
+def test_polish_l_stroke_normalizes_to_ascii_key():
+    assert _normalize_for_matching("Miłość") == "milosc"
+    assert _normalize_track_name_for_matching("Bóg jest miłością") == (
+        "bog jest miloscia"
+    )
