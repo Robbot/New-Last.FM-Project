@@ -85,9 +85,8 @@ def compilation_detail(album_identifier: str):
         if row:
             album_name = row["album"]
             album_mbid = row["album_mbid"]
-        conn.close()
-
         if not album_name:
+            conn.close()
             abort(404)
     else:
         # Validate album name
@@ -106,7 +105,23 @@ def compilation_detail(album_identifier: str):
         ).fetchone()
         if row:
             album_mbid = row["album_mbid"]
-        conn.close()
+
+    album_artist_name = "Various Artists"
+    if album_mbid:
+        row = conn.execute(
+            """
+            SELECT album_id FROM scrobble
+            WHERE album_mbid = ? AND album_id IS NOT NULL
+            GROUP BY album_id ORDER BY COUNT(*) DESC LIMIT 1
+            """,
+            (album_mbid,),
+        ).fetchone()
+        album_id = row["album_id"] if row else None
+    else:
+        album_id = db.lookup_album_id(conn, album_artist_name, album_name)
+    conn.close()
+    if album_id is None:
+        abort(404)
 
     # Process date range parameters
     from_arg = (request.args.get("from") or request.args.get("start") or "").strip()
@@ -117,15 +132,15 @@ def compilation_detail(album_identifier: str):
     # Process sort parameter (default: tracklist)
     sort_by = request.args.get("sort", "tracklist")
 
-    album_artist_name = "Various Artists"
-
     # First check if compilation has any plays in the database (all-time)
-    all_time_total = db.get_album_total_plays_by_mbid(album_mbid, album_name) if album_mbid else db.get_album_total_plays(album_artist_name, album_name)
+    all_time_total = db.get_album_total_plays(album_artist_name, album_name, album_id=album_id)
     if all_time_total == 0:
         abort(404)
 
     # Get plays within the date range (or all-time if no date filter)
-    total = db.get_album_total_plays_by_mbid(album_mbid, album_name, start=start or "", end=end or "") if album_mbid else db.get_album_total_plays(album_artist_name, album_name, start=start or "", end=end or "")
+    total = db.get_album_total_plays(
+        album_artist_name, album_name, start=start or "", end=end or "", album_id=album_id
+    )
 
     art_row = db.get_album_art(album_artist_name, album_name)
 
@@ -168,6 +183,7 @@ def compilation_detail(album_identifier: str):
         active_tab="compilations",
         album_artist_name=album_artist_name,
         album_name=album_name,
+        history_album_id=album_id,
         release_year=release_year,
         total_plays=total,
         all_time_total=all_time_total,

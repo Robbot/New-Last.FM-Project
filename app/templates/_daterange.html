@@ -1,5 +1,11 @@
 <!-- _daterange.html -->
-<div class="drb__right" data-drb {% if artist %}data-artist="{{ artist }}"{% endif %} {% if album %}data-album="{{ album }}"{% endif %} {% if track %}data-track="{{ track }}"{% endif %}>
+<div class="drb__right" data-drb
+     {% if history_album_id %}data-album-id="{{ history_album_id }}"
+     {% else %}
+       {% if artist %}data-artist="{{ artist }}"{% endif %}
+       {% if album %}data-album="{{ album }}"{% endif %}
+       {% if track %}data-track="{{ track }}"{% endif %}
+     {% endif %}>
   <!-- Left: Date bars -->
   <div class="drb__header">
     <div class="drb__title">Listening History</div>

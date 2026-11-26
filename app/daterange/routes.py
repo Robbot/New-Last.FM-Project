@@ -50,6 +50,7 @@ def _build_filters(args) -> tuple[str, list]:
     Supported query params:
       artist=...
       album=...
+      album_id=...
       track=...
     """
     where = []
@@ -57,6 +58,7 @@ def _build_filters(args) -> tuple[str, list]:
 
     artist = args.get("artist")
     album = args.get("album")
+    album_id = args.get("album_id")
     track = args.get("track")
 
     if artist:
@@ -65,6 +67,9 @@ def _build_filters(args) -> tuple[str, list]:
     if album:
         where.append("album = ?")
         params.append(album)
+    if album_id:
+        where.append("album_id = ?")
+        params.append(album_id)
     if track:
         where.append("track = ?")
         params.append(track)
@@ -80,7 +85,7 @@ def _build_filters(args) -> tuple[str, list]:
 def years():
     """
     Returns: [{year: 2011, count: 123}, ...]
-    Always includes all years from 2010 to current year, even with 0 plays.
+    Includes every year from the first matching play to the current year.
     """
     from datetime import datetime
 
@@ -189,7 +194,7 @@ def results():
       from=YYYY-MM-DD
       to=YYYY-MM-DD  (inclusive)
       limit=50
-      (optional) artist=..., album=..., track=...
+      (optional) artist=..., album=..., album_id=..., track=...
     Returns:
       {
         "range": {"from": "...", "to": "..."},

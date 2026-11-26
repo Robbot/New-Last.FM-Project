@@ -19,6 +19,7 @@
     const track = root.dataset.track || "";
 
     const params = new URLSearchParams();
+    if (root.dataset.albumId) params.set("album_id", root.dataset.albumId);
     if (artist) params.set("artist", artist);
     if (album) params.set("album", album);
     if (track) params.set("track", track);
@@ -61,7 +62,8 @@
     // Only add context params if we're NOT on a detail page
     // (detail pages already have artist/album/track in the URL path)
     const currentPath = window.location.pathname;
-    const isDetailPage = /\/(artists|albums|tracks)\/[^/]+\/(albums|tracks)\/[^/]+/.test(currentPath);
+    const isDetailPage = root.dataset.albumId ||
+      /\/(artists|albums|tracks)\/[^/]+\/(albums|tracks)\/[^/]+/.test(currentPath);
     if (!isDetailPage) {
       const ctx = getContextParams(root);
       for (const [k, v] of ctx.entries()) {
