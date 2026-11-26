@@ -56,6 +56,7 @@ These are feature ideas for future consideration. No active work planned.
 ### API & Integrations
 - Spotify API integration (OAuth, liked songs, playlists)
 - Jellyfin/Plex integration for local media players
+- [ ] **Schedule automatic Tautulli polling** - At the Last.fm cutover, configure a recurring Plex history import with an explicit cutoff and local credentials. Verify that reruns skip previously imported plays and preserve matching Last.fm entries.
 - Retry logic with exponential backoff for Last.fm API calls
 - Rate limiting middleware
 
